@@ -1,0 +1,56 @@
+"""
+01_generate_data.py
+--------------------
+Generates a realistic synthetic mobile-phone dataset matching the schema
+described in the project brief:
+    model, color, memory (storage GB), RAM (GB), battery_capacity (mAh),
+    rear_camera (MP), front_camera (MP), ai_lens (Yes/No),
+    mobile_height (mm), processor (tier), price (target)
+
+This is a STAND-IN for the real dataset (the Google Sheet link in the brief
+could not be fetched programmatically — private/unindexed link, no live
+network access in this environment). The pipeline below is written to be
+100% agnostic to the data source: if you drop the real CSV in `data/raw.csv`
+with the same column names, every downstream script runs unchanged.
+
+Price is generated from a *non-trivial* nonlinear function of the features
+plus noise, deliberately mimicking real-world mobile pricing:
+- RAM, storage, and processor tier drive price the most (real-world truth)
+- Camera specs and battery matter moderately
+- AI lens adds a premium
+- Color and mobile height barely matter (a deliberate "decoy" feature so
+  feature-selection has something real to filter out)
+"""
+
+"""
+02_explore_and_clean.py
+------------------------
+Task 1: Data Exploration
+Task 2: Data Preprocessing (missing values, outliers, inconsistencies, encoding)
+"""
+
+"""
+03_feature_engineering.py
+--------------------------
+Task 2 (cont.): Encode categorical variables
+Task 3: Feature Extraction
+    - Correlation analysis
+    - Mutual information (captures nonlinear relationships, unlike Pearson corr)
+    - Recursive Feature Elimination (RFE) with a linear model
+    - Tree-based feature importance (preview, finalized after modeling)
+    - PCA (dimensionality-reduction lens, for reference/comparison)
+"""
+
+"""
+04_modeling.py
+---------------
+Task 4: Model Building
+    - Train/test split
+    - Multiple algorithms: Linear Regression, Ridge, Decision Tree,
+      Random Forest, Gradient Boosting
+Task 5: Model Evaluation
+    - MAE, RMSE, R2, MAPE
+    - 5-fold cross-validation for robustness
+Task 6: Feature Importance Analysis (from the winning model)
+"""
+
